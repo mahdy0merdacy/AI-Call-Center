@@ -67,9 +67,18 @@ python scripts/train.py --data data/synthetic        # writes models/<timestamp>
 python scripts/predict.py                            # interactive hand-testing
 ```
 
-`train.py` builds the input prefix, tokenises and maps labels itself. Real data later needs a separate
-cleaning step (empty or garbled STT, duplicates, personal data, human labels) that outputs the same
-`jsonl` schema.
+`train.py` builds the input prefix, tokenises and maps labels itself. Real data goes through
+`scripts/clean_data.py` first; it outputs the same `jsonl` schema:
+
+```
+python scripts/clean_data.py --input data/raw/*.jsonl --out data/clean   # then train.py --data data/clean
+```
+
+It validates the rows, normalises the text, masks emails, URLs and phone numbers, drops empty or garbled
+text, removes duplicates (same text and same signals; conflicting labels are dropped), splits by `call_id`
+so a call never lands in two sets, and removes val/test inputs that also appear in train. `report.json`
+counts what was removed and why. It does not label anything: the `emotion` column must already be
+human-reviewed. Name masking (people's names) is not done.
 
 ## The event contract
 
