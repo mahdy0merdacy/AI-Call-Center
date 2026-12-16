@@ -1,4 +1,4 @@
-# AI Call Center
+# An AI Call Center
 
 **A voice agent that answers the phone for many companies, follows each company's process, and
 turns every call into analytics.** Self-hosted speech models on laptop GPUs, gRPC microservices,
